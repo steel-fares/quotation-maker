@@ -1,0 +1,170 @@
+{
+  "Graphic Design": [
+    {
+      "id": "gd-logo",
+      "name_en": "Logo Design",
+      "name_ar": "تصميم شعار",
+      "price": 150.0,
+      "description_en": "Professional logo design with brand guidelines and source files",
+      "description_ar": "تصميم شعار احترافي مع دليل الهوية البصرية والملفات المصدرية"
+    },
+    {
+      "id": "gd-social",
+      "name_en": "Social Media Designs",
+      "name_ar": "تصاميم وسائل التواصل الاجتماعي",
+      "price": 20.0,
+      "description_en": "High-quality custom social media posts (per post design)",
+      "description_ar": "منشورات مخصصة وعالية الجودة لمنصات التواصل (لكل تصميم)"
+    },
+    {
+      "id": "gd-brochure",
+      "name_en": "Brochures",
+      "name_ar": "كتيبات / بروشورات",
+      "price": 80.0,
+      "description_en": "Professional bi-fold or tri-fold company brochure layout",
+      "description_ar": "تصميم كتيب الشركة ثنائي أو ثلاثي الطي بشكل احترافي"
+    },
+    {
+      "id": "gd-flyer",
+      "name_en": "Flyers",
+      "name_ar": "فلاير إعلاني",
+      "price": 40.0,
+      "description_en": "Single or double-sided advertising flyer design",
+      "description_ar": "تصميم فلاير إعلاني وجه واحد أو وجهين"
+    },
+    {
+      "id": "gd-card",
+      "name_en": "Business Cards",
+      "name_ar": "بطاقات عمل",
+      "price": 15.0,
+      "description_en": "Elegant corporate business card design ready for print",
+      "description_ar": "تصميم بطاقة عمل أنيقة للشركات جاهزة للطباعة"
+    },
+    {
+      "id": "gd-profile",
+      "name_en": "Company Profile Design",
+      "name_ar": "تصميم بروفايل الشركة",
+      "price": 250.0,
+      "description_en": "Full corporate profile design including history, vision, and team (up to 12 pages)",
+      "description_ar": "تصميم ملف تعريف الشركة المتكامل شامل الرؤية والخدمات والهيكل (حتى 12 صفحة)"
+    }
+  ],
+  "Video Production": [
+    {
+      "id": "vp-editing",
+      "name_en": "Video Editing",
+      "name_ar": "مونتاج فيديو",
+      "price": 100.0,
+      "description_en": "Professional editing with custom transitions, color grading, and audio syncing",
+      "description_ar": "مونتاج احترافي مع انتقالات مخصصة، تصحيح الألوان ومزامنة الصوت"
+    },
+    {
+      "id": "vp-reels",
+      "name_en": "Reels Editing",
+      "name_ar": "مونتاج ريلز وتيك توك",
+      "price": 30.0,
+      "description_en": "Vertical short video editing with dynamic captions, sound effects, and music integration",
+      "description_ar": "مونتاج فيديو عمودي قصير مع نصوص ديناميكية، مؤثرات صوتية ودمج الموسيقى"
+    },
+    {
+      "id": "vp-promo",
+      "name_en": "Promotional Videos",
+      "name_ar": "فيديو ترويجي",
+      "price": 300.0,
+      "description_en": "High-impact advertising promotional video for products or services",
+      "description_ar": "فيديو إعلاني ترويجي ذو تأثير عالٍ للمنتجات والخدمات"
+    },
+    {
+      "id": "vp-corporate",
+      "name_en": "Corporate Videos",
+      "name_ar": "فيديو مؤسسي",
+      "price": 500.0,
+      "description_en": "Official corporate profile and presentation video for events and websites",
+      "description_ar": "فيديو تعريفي رسمي للمؤسسات والشركات للمعارض والمواقع الإلكترونية"
+    },
+    {
+      "id": "vp-motion",
+      "name_en": "Motion Graphics",
+      "name_ar": "موشن جرافيك",
+      "price": 200.0,
+      "description_en": "2D animated custom motion graphics video explaining services (per minute)",
+      "description_ar": "فيديو رسوم متحركة ثنائي الأبعاد لشرح الخدمات والمنتجات (لكل دقيقة)"
+    }
+  ],
+  "Marketing": [
+    {
+      "id": "mkt-management",
+      "name_en": "Social Media Management",
+      "name_ar": "إدارة منصات التواصل الاجتماعي",
+      "price": 400.0,
+      "description_en": "Monthly page management, posting schedule, customer interaction, and basic design support",
+      "description_ar": "إدارة الصفحات الشهرية، جدولة المنشورات، التفاعل مع العملاء ودعم التصميم الأساسي"
+    },
+    {
+      "id": "mkt-facebook",
+      "name_en": "Facebook Ads",
+      "name_ar": "إعلانات فيسبوك",
+      "price": 150.0,
+      "description_en": "Campaign design, precise targeting setup, A/B testing, and monthly performance report",
+      "description_ar": "تصميم الحملة، إعداد الاستهداف الدقيق، اختبار A/B وتقرير الأداء الشهري"
+    },
+    {
+      "id": "mkt-instagram",
+      "name_en": "Instagram Ads",
+      "name_ar": "إعلانات إنستغرام",
+      "price": 150.0,
+      "description_en": "Visual campaign targeting, optimization, influencer planning, and engagement boosts",
+      "description_ar": "إعلانات إنستغرام مرئية، تحسين الأداء وتوسيع نطاق المتابعة والتفاعل"
+    },
+    {
+      "id": "mkt-google",
+      "name_en": "Google Ads",
+      "name_ar": "إعلانات جوجل",
+      "price": 200.0,
+      "description_en": "Setup of search text ads and display network campaigns including keyword research",
+      "description_ar": "إعداد إعلانات شبكة البحث النصية والشبكة الإعلانية الشريكة مع دراسة الكلمات المفتاحية"
+    },
+    {
+      "id": "mkt-consultation",
+      "name_en": "Marketing Consultation",
+      "name_ar": "استشارة تسويقية",
+      "price": 50.0,
+      "description_en": "1-hour strategic digital marketing consultation session with visual action plan",
+      "description_ar": "جلسة استشارة تسويقية رقمية استراتيجية لمدة ساعة مع خطة عمل مرئية"
+    }
+  ],
+  "Web Services": [
+    {
+      "id": "web-landing",
+      "name_en": "Landing Pages",
+      "name_ar": "صفحة هبوط",
+      "price": 250.0,
+      "description_en": "Single-page interactive landing website optimized for conversion and Google search",
+      "description_ar": "موقع ويب تعريفي من صفحة واحدة مهيأ للتحويل والظهور على محركات البحث"
+    },
+    {
+      "id": "web-wp",
+      "name_en": "WordPress Websites",
+      "name_ar": "موقع ووردبريس",
+      "price": 450.0,
+      "description_en": "WordPress site setup with custom premium theme, responsive layouts, blog, and admin access",
+      "description_ar": "إعداد موقع ووردبريس مع قالب مدفوع مخصص، متجاوب، مدونة، ولوحة تحكم كاملة للمسؤول"
+    },
+    {
+      "id": "web-corp",
+      "name_en": "Corporate Websites",
+      "name_ar": "موقع إلكتروني للشركات",
+      "price": 800.0,
+      "description_en": "Complete multi-page custom corporate website design and development with CMS capabilities",
+      "description_ar": "تصميم وتطوير موقع إلكتروني تعريفي متكامل ومتعدد الصفحات مع لوحة تحكم وتعديل المحتوى"
+    },
+    {
+      "id": "web-maintenance",
+      "name_en": "Website Maintenance",
+      "name_ar": "صيانة المواقع",
+      "price": 80.0,
+      "description_en": "Monthly security scans, content updates, backups, core file updates, and speed optimizations",
+      "description_ar": "فحوصات أمان شهرية، تحديث المحتوى، نسخ احتياطي، وتطوير سرعة تحميل الصفحات"
+    }
+  ]
+}

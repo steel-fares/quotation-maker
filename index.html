@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUSOOR TECH | Bilingual Quotation System</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="sidebar-logo">
+        <svg class="logo-icon-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#7c3aed" />
+            </linearGradient>
+          </defs>
+          <path d="M50 15C30.67 15 15 30.67 15 50C15 69.33 30.67 85 50 85C57.65 85 64.75 82.55 70.5 78.4L79 86.9C80.4 88.3 82.6 88.3 84 86.9C85.4 85.5 85.4 83.3 84 81.9L75.6 73.5C81.5 67.2 85 59 85 50C85 30.67 69.33 15 50 15ZM50 73C37.3 73 27 62.7 27 50C27 37.3 37.3 27 50 27C62.7 27 73 37.3 73 50C73 55.4 71.1 60.4 68 64.4L64.4 60.8C65.4 57.6 66 54 66 50C66 41.2 58.8 34 50 34C41.2 34 34 41.2 34 50C34 58.8 41.2 66 50 66C54.4 66 58.3 64.2 61.2 61.3L65.4 65.5C61.4 70.2 56 73 50 73Z" fill="url(#logoGrad)"/>
+          <circle cx="81.5" cy="84" r="5" fill="url(#logoGrad)" />
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">QUSOOR TECH</span>
+          <span class="logo-subtitle" data-i18n="tagline">قصور تك | للتقنية</span>
+        </div>
+      </a>
+      
+      <ul class="sidebar-menu">
+        <li class="menu-item active" id="menu-create">
+          <a onclick="switchTab('create')">
+            <i class="fa-solid fa-file-invoice"></i>
+            <span data-i18n="nav_create">Create Quotation</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-catalog">
+          <a onclick="switchTab('catalog')">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span data-i18n="nav_catalog">Services Catalog</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-history">
+          <a onclick="switchTab('history')">
+            <i class="fa-solid fa-history"></i>
+            <span data-i18n="nav_history">Quotations History</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-clients">
+          <a onclick="switchTab('clients')">
+            <i class="fa-solid fa-users"></i>
+            <span data-i18n="nav_clients">Client Database</span>
+          </a>
+        </li>
+        <li class="menu-item" id="menu-settings">
+          <a onclick="switchTab('settings')">
+            <i class="fa-solid fa-sliders"></i>
+            <span data-i18n="nav_settings">System Settings</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <div class="user-profile" style="margin-bottom: 12px;">
+          <div class="profile-avatar">FM</div>
+          <div class="profile-details">
+            <span class="profile-name">Fares Mahmoud</span>
+            <span class="profile-role" data-i18n="user_role">Owner / مدير</span>
+          </div>
+        </div>
+        <div style="font-size: 0.8rem; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-brands fa-instagram" style="color: #e1306c;"></i>
+          <a href="https://www.instagram.com/qusoor_tech" target="_blank" style="color: var(--text-sidebar); text-decoration: none;">@qusoor_tech</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="main-content">
+      <header class="header">
+        <div class="header-title-area">
+          <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+          <h1 class="header-title" id="page-title" data-i18n="title_create">Quotation Dashboard</h1>
+        </div>
+        
+        <div class="header-actions">
+          <!-- Currency selector -->
+          <div class="form-inline-group">
+            <label class="form-label" data-i18n="currency_lbl" style="margin-bottom:0">Currency:</label>
+            <select class="form-control" id="global-currency" onchange="updateCurrencySymbol(this.value)" style="width:90px; padding: 6px 10px;">
+              <option value="OMR">OMR (ر.ع)</option>
+              <option value="SAR">SAR (ر.س)</option>
+              <option value="AED">AED (د.إ)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EGP">EGP (ج.م)</option>
+            </select>
+          </div>
+
+          <!-- Language switch -->
+          <button class="btn-lang-switch" onclick="toggleAppLanguage()">
+            <i class="fa-solid fa-globe"></i>
+            <span id="lang-btn-text">العربية</span>
+          </button>
+          
+          <!-- Theme switch -->
+          <button class="btn-toggle-theme" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+        </div>
+      </header>
+      
+      <!-- Mobile sub-header navigation tabs (Form Edit vs Live Preview) -->
+      <div class="mobile-view-toggle">
+        <button id="btn-mobile-edit" class="active" onclick="switchMobileView('edit')">
+          <i class="fa-solid fa-pen-to-square"></i> <span data-i18n="mob_edit">Inputs Form</span>
+        </button>
+        <button id="btn-mobile-preview" onclick="switchMobileView('preview')">
+          <i class="fa-solid fa-eye"></i> <span data-i18n="mob_preview">Live Preview</span>
+        </button>
+      </div>
+
+      <!-- WORKSPACE TABS -->
+      
+      <!-- Tab 1: Create Quotation -->
+      <div id="tab-create" class="tab-content active">
+        <div class="workspace">
+          <!-- Form Section -->
+          <div class="panel-editor active" id="mobile-panel-edit">
+            
+            <!-- Quick Templates list -->
+            <div class="card">
+              <div class="card-title">
+                <i class="fa-solid fa-bolt"></i>
+                <span data-i18n="tmpl_title">Ready Quotation Templates</span>
+              </div>
+              <div class="btn-group" style="flex-wrap: wrap; gap: 8px;">
+                <button class="btn btn-secondary" onclick="applyTemplate('design')">
+                  <i class="fa-solid fa-palette"></i> <span data-i18n="tmpl_design">Graphic Design</span>
+                </button>
+                <button class="btn btn-secondary" onclick="applyTemplate('video')">
+                  <i class="fa-solid fa-video"></i> <span data-i18n="tmpl_video">Video Editing</span>
+                </button>
+                <button class="btn btn-secondary" onclick="applyTemplate('marketing')">
+                  <i class="fa-solid fa-bullhorn"></i> <span data-i18n="tmpl_marketing">Marketing Services</span>
+                </button>
+                <button class="btn btn-secondary" onclick="applyTemplate('web')">
+                  <i class="fa-solid fa-code"></i> <span data-i18n="tmpl_web">Web Development</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Client & Quotation metadata card -->
+            <div class="card">
+              <div class="card-title">
+                <i class="fa-solid fa-user-tie"></i>
+                <span data-i18n="client_card_title">Client & General Details</span>
+              </div>
+              <div class="form-grid">
+                <div class="form-group autocomplete-wrapper">
+                  <label class="form-label" data-i18n="lbl_client_name">Client Name *</label>
+                  <input type="text" class="form-control" id="client-name" required placeholder="e.g. Ahmed Al-Balushi" oninput="showClientAutocomplete(this.value)" autocomplete="off">
+                  <ul class="autocomplete-dropdown" id="client-autocomplete"></ul>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="lbl_client_company">Company Name</label>
+                  <input type="text" class="form-control" id="client-company" placeholder="e.g. Apex Trading LLC">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="lbl_client_phone">Phone Number</label>
+                  <input type="tel" class="form-control" id="client-phone" placeholder="e.g. +968 99887766">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="lbl_client_email">Email Address</label>
+                  <input type="email" class="form-control" id="client-email" placeholder="e.g. client@apex.com">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" data-i18n="lbl_quotation_no">Quotation Number</label>
+                  <div style="display:flex; gap: 8px;">
+                    <input type="text" class="form-control" id="quotation-no" style="flex-grow:1">
+                    <button class="btn btn-secondary btn-icon-only" onclick="generateAutoNumber()" title="Generate new quote number">
+                      <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="lbl_quotation_date">Date</label>
+                  <input type="date" class="form-control" id="quotation-date">
+                </div>
+                
+                <div class="form-group col-span-2">
+                  <label class="form-label" data-i18n="lbl_project_name">Project Name *</label>
+                  <input type="text" class="form-control" id="project-name" required placeholder="e.g. Brand Identity & Website Package">
+                </div>
+                <div class="form-group col-span-2">
+                  <label class="form-label" data-i18n="lbl_project_desc">Project Description</label>
+                  <textarea class="form-control" id="project-desc" placeholder="Brief outline of services, deliveries, and scope..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item selection & Adding Area -->
+            <div class="card">
+              <div class="card-title">
+                <i class="fa-solid fa-cart-flatbed-suitcases"></i>
+                <span data-i18n="services_add_title">Add Services to Quotation</span>
+              </div>
+              <div class="form-grid" style="margin-bottom: 20px; align-items: end;">
+                <div class="form-group">
+                  <label class="form-label" data-i18n="lbl_cat_filter">Select Service Category</label>
+                  <select class="form-control" id="select-item-category" onchange="populateServiceList(this.value)">
+                    <option value="" data-i18n="opt_all_cats">-- All Categories --</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="lbl_srv_filter">Choose Service</label>
+                  <select class="form-control" id="select-item-service" onchange="autoFillSelectedService(this.value)">
+                    <option value="" data-i18n="opt_select_srv">-- Choose service --</option>
+                  </select>
+                </div>
+                <div class="form-group col-span-2">
+                  <button class="btn btn-secondary" onclick="addCustomItemRow()" style="width: 100%;">
+                    <i class="fa-solid fa-plus-circle"></i> <span data-i18n="btn_custom_srv">Create Custom Service Row</span>
+                  </button>
+                </div>
+              </div>
+              
+              <!-- Core Item List dynamic table -->
+              <div class="builder-items-list" id="builder-items-list">
+                <!-- Javascript will inject rows here -->
+              </div>
+              
+              <!-- Calculations & Global Inputs -->
+              <div class="summary-wrapper">
+                <div class="form-group" style="width: 180px;">
+                  <label class="form-label"><span data-i18n="lbl_vat_rate">VAT Rate</span> (%)</label>
+                  <input type="number" class="form-control" id="global-vat-rate" value="5" min="0" max="100" oninput="calculateQuotation()">
+                </div>
+                
+                <div class="summary-math">
+                  <div class="math-row">
+                    <span data-i18n="math_subtotal">Subtotal:</span>
+                    <span id="summary-subtotal">0.00 OMR</span>
+                  </div>
+                  <div class="math-row">
+                    <span data-i18n="math_discount">Total Discount:</span>
+                    <span id="summary-discount">0.00 OMR</span>
+                  </div>
+                  <div class="math-row">
+                    <span data-i18n="math_vat">VAT / Tax:</span>
+                    <span id="summary-vat">0.00 OMR</span>
+                  </div>
+                  <div class="math-row grand-total">
+                    <span data-i18n="math_grand">Grand Total:</span>
+                    <span id="summary-grand">0.00 OMR</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes & Terms -->
+            <div class="card">
+              <div class="card-title">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span data-i18n="notes_terms_title">Notes & Terms & Conditions</span>
+              </div>
+              <div class="form-grid">
+                <div class="form-group col-span-2">
+                  <label class="form-label" data-i18n="lbl_invoice_notes">Invoice Notes / Memo</label>
+                  <textarea class="form-control" id="invoice-notes" placeholder="Notes shown at the top of the terms..."></textarea>
+                </div>
+                <div class="form-group col-span-2">
+                  <label class="form-label" data-i18n="lbl_invoice_terms">Terms and Conditions</label>
+                  <textarea class="form-control" id="invoice-terms" rows="6" placeholder="Project deliverables, payment schedules, and validation date..."></textarea>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Save and Control buttons -->
+            <div class="btn-group" style="margin-bottom: 40px;">
+              <button class="btn btn-primary" onclick="saveActiveQuotation(false)" style="flex:1">
+                <i class="fa-solid fa-save"></i> <span data-i18n="btn_save_draft">Save to History</span>
+              </button>
+              <button class="btn btn-secondary" onclick="saveAsCustomTemplate()">
+                <i class="fa-solid fa-folder-plus"></i> <span data-i18n="btn_save_tmpl">Save as Custom Template</span>
+              </button>
+              <button class="btn btn-danger" onclick="resetActiveQuotationForm()">
+                <i class="fa-solid fa-trash-arrow-up"></i> <span data-i18n="btn_clear_form">Reset Form</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Preview Section -->
+          <div class="panel-preview" id="mobile-panel-preview">
+            <div class="preview-controls">
+              <!-- Language of generated invoice -->
+              <div class="form-inline-group">
+                <label class="form-label" data-i18n="preview_lang_lbl" style="margin-bottom:0">Quotation Format:</label>
+                <select class="form-control" id="invoice-lang-selector" onchange="renderQuotationPreview()" style="width:130px; padding: 6px 10px;">
+                  <option value="en">English (EN)</option>
+                  <option value="ar">العربية (AR)</option>
+                  <option value="bilingual">Bilingual (EN/AR)</option>
+                </select>
+              </div>
+
+              <!-- Zoom slider -->
+              <div class="zoom-controls">
+                <button class="zoom-btn" onclick="adjustZoom(-0.1)" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                <span class="zoom-val" id="zoom-value-display">100%</span>
+                <button class="zoom-btn" onclick="adjustZoom(0.1)" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+              </div>
+
+              <div class="preview-actions">
+                <button class="btn btn-secondary btn-icon-only" onclick="shareOnWhatsApp()" title="Share quotation summary on WhatsApp">
+                  <i class="fa-brands fa-whatsapp" style="color: #25D366; font-size: 1.3rem;"></i>
+                </button>
+                <button class="btn btn-secondary btn-icon-only" onclick="exportQuotationAsJSON()" title="Export JSON file backup">
+                  <i class="fa-solid fa-download"></i>
+                </button>
+                <label class="btn btn-secondary btn-icon-only" style="display: inline-flex; align-items: center; justify-content: center; margin:0; cursor:pointer;" title="Upload JSON file backup">
+                  <input type="file" id="upload-json-file" style="display:none;" onchange="importQuotationFromJSON(event)">
+                  <i class="fa-solid fa-upload"></i>
+                </label>
+              </div>
+            </div>
+            
+            <div class="preview-controls" style="justify-content: flex-start; gap: 8px;">
+              <button class="btn btn-primary" onclick="exportToPDF()">
+                <i class="fa-solid fa-file-pdf"></i> <span data-i18n="btn_pdf">Export PDF</span>
+              </button>
+              <button class="btn btn-secondary" onclick="exportToPNG()">
+                <i class="fa-solid fa-file-image"></i> <span data-i18n="btn_png">Export PNG</span>
+              </button>
+              <button class="btn btn-secondary" onclick="printInvoice()">
+                <i class="fa-solid fa-print"></i> <span data-i18n="btn_print">Print Document</span>
+              </button>
+            </div>
+
+            <!-- Canvas wrapping A4 -->
+            <div class="quotation-canvas-container">
+              <div class="quotation-document" id="quotation-preview" dir="ltr">
+                <!-- RENDER ENGINE WILL INJECT A4 HTML DIRECTLY HERE -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Services Catalog -->
+      <div id="tab-catalog" class="tab-content">
+        <div class="workspace" style="grid-template-columns: 1fr; padding: 32px;">
+          <div class="card">
+            <div class="catalog-header">
+              <div class="header-title-area">
+                <i class="fa-solid fa-boxes-stacked" style="font-size: 1.5rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                <h2 data-i18n="cat_title_main">Corporate Services Catalog</h2>
+              </div>
+              <button class="btn btn-primary" onclick="openServiceModal(null)">
+                <i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_new_service">Add New Service</span>
+              </button>
+            </div>
+            
+            <div class="form-grid" style="margin-bottom: 24px; grid-template-columns: repeat(3, 1fr);">
+              <div class="form-group">
+                <label class="form-label" data-i18n="lbl_cat_filter">Filter by Category</label>
+                <select class="form-control" id="catalog-category-filter" onchange="renderServicesCatalog(this.value)">
+                  <option value="" data-i18n="opt_all_cats">-- All Categories --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="catalog-grid" id="services-catalog-grid">
+              <!-- Catalog items loaded from services.json or localStorage injected here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: History Logs -->
+      <div id="tab-history" class="tab-content">
+        <div class="workspace" style="grid-template-columns: 1fr; padding: 32px;">
+          <div class="card">
+            <h2 class="card-title">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span data-i18n="hist_title">Quotations History</span>
+            </h2>
+            
+            <div class="history-controls">
+              <div class="search-input-wrapper">
+                <i class="fa-solid fa-search search-icon"></i>
+                <input type="text" class="form-control history-search" id="history-search-query" oninput="searchQuotationHistory(this.value)" placeholder="Search by client name, project name, or quotation number...">
+              </div>
+              <select class="form-control" id="history-status-filter" onchange="filterQuotationHistoryByStatus(this.value)" style="width: 160px;">
+                <option value="all" data-i18n="opt_status_all">All Statuses</option>
+                <option value="active" data-i18n="opt_status_active">Active Drafts</option>
+                <option value="archived" data-i18n="opt_status_archived">Archived</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_quote_no">Quotation No.</th>
+                    <th data-i18n="th_client">Client Name</th>
+                    <th data-i18n="th_project">Project</th>
+                    <th data-i18n="th_date">Date</th>
+                    <th data-i18n="th_amount">Total Amount</th>
+                    <th data-i18n="th_status">Status</th>
+                    <th data-i18n="th_actions" style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- JS rows inject -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Client Database -->
+      <div id="tab-clients" class="tab-content">
+        <div class="workspace" style="grid-template-columns: 1fr; padding: 32px;">
+          <div class="card">
+            <h2 class="card-title">
+              <i class="fa-solid fa-users"></i>
+              <span data-i18n="clients_title">Client Database</span>
+            </h2>
+            
+            <div class="table-responsive">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_client_name">Client Name</th>
+                    <th data-i18n="th_client_company">Company</th>
+                    <th data-i18n="th_client_phone">Phone</th>
+                    <th data-i18n="th_client_email">Email</th>
+                    <th data-i18n="th_client_quotes">Total Quotes</th>
+                    <th data-i18n="th_client_total">Estimated Value</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-table-body">
+                  <!-- JS client rows inject -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Settings -->
+      <div id="tab-settings" class="tab-content">
+        <div class="workspace" style="grid-template-columns: 1fr; padding: 32px;">
+          <div class="card">
+            <h2 class="card-title">
+              <i class="fa-solid fa-sliders"></i>
+              <span data-i18n="settings_title">Application Settings</span>
+            </h2>
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" data-i18n="sett_company_en">Company Name (English)</label>
+                <input type="text" class="form-control" id="sett-company-name-en">
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="sett_company_ar">Company Name (Arabic)</label>
+                <input type="text" class="form-control" id="sett-company-name-ar">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" data-i18n="sett_owner_en">Owner Name (English)</label>
+                <input type="text" class="form-control" id="sett-owner-name-en">
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="sett_owner_ar">Owner Name (Arabic)</label>
+                <input type="text" class="form-control" id="sett-owner-name-ar">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" data-i18n="sett_phone">Contact Number</label>
+                <input type="text" class="form-control" id="sett-phone-number">
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="sett_email">Company Email</label>
+                <input type="email" class="form-control" id="sett-company-email">
+              </div>
+              
+              <div class="form-group col-span-2">
+                <label class="form-label" data-i18n="sett_logo">Branding Logo</label>
+                <div class="logo-upload-preview">
+                  <div id="settings-logo-container">
+                    <img id="settings-logo-img" src="" alt="Custom Company Logo" style="display:none;">
+                    <div id="settings-logo-placeholder" class="logo-upload-placeholder"><i class="fa-solid fa-building"></i></div>
+                  </div>
+                  <div>
+                    <label class="btn btn-secondary" style="cursor: pointer; margin-bottom: 6px;">
+                      <i class="fa-solid fa-file-image"></i> <span data-i18n="btn_upload_logo">Upload Custom Logo</span>
+                      <input type="file" id="logo-file-input" style="display:none;" accept="image/*" onchange="handleLogoUpload(event)">
+                    </label>
+                    <button class="btn btn-danger" onclick="resetToDefaultLogo()" style="padding: 6px 12px; font-size: 0.8rem;"><span data-i18n="btn_reset_logo">Reset to Default Logo</span></button>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">PNG, JPG or SVG formats. A4 preview displays best with landscape layouts (approx 3:1 aspect ratio).</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-group col-span-2">
+                <label class="form-label" data-i18n="sett_terms_en">Default Terms & Conditions (English)</label>
+                <textarea class="form-control" id="sett-terms-en" rows="5"></textarea>
+              </div>
+              <div class="form-group col-span-2">
+                <label class="form-label" data-i18n="sett_terms_ar">Default Terms & Conditions (Arabic)</label>
+                <textarea class="form-control" id="sett-terms-ar" rows="5"></textarea>
+              </div>
+            </div>
+            
+            <div class="btn-group" style="margin-top: 24px;">
+              <button class="btn btn-primary" onclick="saveSystemSettings()">
+                <i class="fa-solid fa-save"></i> <span data-i18n="btn_save_settings">Save System Settings</span>
+              </button>
+              <button class="btn btn-secondary" onclick="resetSystemSettings()">
+                <i class="fa-solid fa-rotate-left"></i> <span data-i18n="btn_reset_settings">Reset to System Defaults</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- SERVICE MODAL (ADD / EDIT) -->
+  <div class="modal-overlay" id="service-modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="service-modal-title">Add New Service</h3>
+        <button class="btn-close-modal" onclick="closeServiceModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="service-modal-id">
+        <div class="form-group">
+          <label class="form-label">Service Category *</label>
+          <input type="text" class="form-control" id="service-modal-category" placeholder="e.g. Graphic Design, Web Services" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Name (English) *</label>
+          <input type="text" class="form-control" id="service-modal-name-en" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Name (Arabic) *</label>
+          <input type="text" class="form-control" id="service-modal-name-ar" required style="text-align: right;" dir="rtl">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Base Price (OMR) *</label>
+          <input type="number" class="form-control" id="service-modal-price" min="0" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description (English)</label>
+          <textarea class="form-control" id="service-modal-desc-en" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description (Arabic)</label>
+          <textarea class="form-control" id="service-modal-desc-ar" rows="3" style="text-align: right;" dir="rtl"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeServiceModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitServiceModalForm()">Save Service</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN scripts -->
+  <!-- html2pdf.js bundle -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- node-qrcode library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
