@@ -1760,73 +1760,61 @@ function updatePageTitle(tab) {
   document.getElementById('page-title').innerText = getTranslation(key);
 }
 
-// Export PDF directly using html2pdf CDN
+// Export PDF directly using html2canvas + jsPDF (manual pipeline for reliable output)
 function exportToPDF() {
   const previewElement = document.getElementById('quotation-preview');
-  const quoteNo = document.getElementById('quotation-no').value || "QT";
-  
-  // Resolve all CSS custom properties to their computed values before capturing
-  const computedStyle = window.getComputedStyle(previewElement);
-  const bgColor = computedStyle.backgroundColor || '#ffffff';
-  
-  // Temporarily reset transformation scale so html2pdf captures full A4 dimensions
+  const quoteNo = document.getElementById('quotation-no').value || 'QT';
+
+  // Save current transform and reset to 1:1 scale for capture
   const savedTransform = previewElement.style.transform;
-  const savedOrigin = previewElement.style.transformOrigin;
-  previewElement.style.transform = 'none';
+  const savedOrigin   = previewElement.style.transformOrigin;
+  previewElement.style.transform       = 'none';
   previewElement.style.transformOrigin = 'top left';
-  
-  const options = {
-    margin:       [0, 0, 0, 0], // The document element already has its own 20mm/15mm inner padding
-    filename:     `Quotation-${quoteNo}.pdf`,
-    image:        { type: 'jpeg', quality: 0.99 },
-    html2canvas:  { 
-      scale: 2,
-      useCORS: true,
-      logging: false,
-      allowTaint: true,
-      backgroundColor: '#ffffff',
-      onclone: (doc, element) => {
-        // Force resolve CSS variables on cloned element for correct color rendering
-        element.style.setProperty('--invoice-text-primary', '#1e293b');
-        element.style.setProperty('--invoice-text-secondary', '#334155');
-        element.style.setProperty('--invoice-text-muted', '#64748b');
-        element.style.setProperty('--invoice-border', '#e2e8f0');
-        element.style.setProperty('--invoice-bg-light', '#f8fafc');
-        element.style.setProperty('--primary', '#2563eb');
-        element.style.setProperty('--danger', '#ef4444');
-        element.style.color = '#1e293b';
-        element.style.backgroundColor = '#ffffff';
-        // Ensure company details and meta cards are visible
-        doc.querySelectorAll('.invoice-company-details p').forEach(p => {
-          p.style.color = '#334155';
-        });
-        doc.querySelectorAll('.meta-info-card p, .meta-info-row span').forEach(el => {
-          el.style.color = '#1e293b';
-        });
-        doc.querySelectorAll('.meta-info-card h4').forEach(h => {
-          h.style.color = '#334155';
-        });
-        doc.querySelectorAll('.item-desc-title').forEach(el => {
-          el.style.color = '#1e293b';
-        });
-        doc.querySelectorAll('.item-desc-subtitle').forEach(el => {
-          el.style.color = '#475569';
-        });
+
+  // Show loading indicator
+  const pdfBtn = document.querySelector('[onclick="exportToPDF()"]');
+  const origText = pdfBtn ? pdfBtn.innerHTML : '';
+  if (pdfBtn) pdfBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التصدير...';
+
+  html2canvas(previewElement, {
+    scale: 2,
+    useCORS: true,
+    allowTaint: true,
+    backgroundColor: '#ffffff',
+    logging: false
+  })
+  .then(canvas => {
+    const imgData  = canvas.toDataURL('image/jpeg', 0.97);
+    const pdf      = new jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    const pdfW     = pdf.internal.pageSize.getWidth();
+    const pdfH     = pdf.internal.pageSize.getHeight();
+    const imgRatio = canvas.height / canvas.width;
+    const imgH     = pdfW * imgRatio;
+
+    let posY = 0;
+    let remaining = imgH;
+
+    // Multi-page: slice image across A4 pages
+    while (remaining > 0) {
+      pdf.addImage(imgData, 'JPEG', 0, posY, pdfW, imgH);
+      remaining -= pdfH;
+      if (remaining > 0) {
+        pdf.addPage();
+        posY -= pdfH;
       }
-    },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-    pagebreak:    { mode: ['css', 'legacy'] }
-  };
-  
-  // Trigger html2pdf build
-  html2pdf().from(previewElement).set(options).save().then(() => {
-    // Restore transformation scale
-    previewElement.style.transform = savedTransform;
+    }
+
+    pdf.save(`Quotation-${quoteNo}.pdf`);
+  })
+  .catch(err => {
+    console.error('PDF generation failed:', err);
+    showToast(state.lang === 'ar' ? 'فشل تصدير PDF — حاول مجدداً' : 'PDF export failed — try again', 'danger');
+  })
+  .finally(() => {
+    // Restore transform and button
+    previewElement.style.transform       = savedTransform;
     previewElement.style.transformOrigin = savedOrigin;
-  }).catch(err => {
-    console.error("PDF generation failed:", err);
-    previewElement.style.transform = savedTransform;
-    previewElement.style.transformOrigin = savedOrigin;
+    if (pdfBtn) pdfBtn.innerHTML = origText;
   });
 }
 
