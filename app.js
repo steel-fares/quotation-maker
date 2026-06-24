@@ -1760,6 +1760,76 @@ function updatePageTitle(tab) {
   document.getElementById('page-title').innerText = getTranslation(key);
 }
 
+// Export PDF directly using html2pdf CDN
+function exportToPDF() {
+  const previewElement = document.getElementById('quotation-preview');
+  const quoteNo = document.getElementById('quotation-no').value || "QT";
+  
+  // Resolve all CSS custom properties to their computed values before capturing
+  const computedStyle = window.getComputedStyle(previewElement);
+  const bgColor = computedStyle.backgroundColor || '#ffffff';
+  
+  // Temporarily reset transformation scale so html2pdf captures full A4 dimensions
+  const savedTransform = previewElement.style.transform;
+  const savedOrigin = previewElement.style.transformOrigin;
+  previewElement.style.transform = 'none';
+  previewElement.style.transformOrigin = 'top left';
+  
+  const options = {
+    margin:       [0, 0, 0, 0], // The document element already has its own 20mm/15mm inner padding
+    filename:     `Quotation-${quoteNo}.pdf`,
+    image:        { type: 'jpeg', quality: 0.99 },
+    html2canvas:  { 
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      allowTaint: true,
+      backgroundColor: '#ffffff',
+      onclone: (doc, element) => {
+        // Force resolve CSS variables on cloned element for correct color rendering
+        element.style.setProperty('--invoice-text-primary', '#1e293b');
+        element.style.setProperty('--invoice-text-secondary', '#334155');
+        element.style.setProperty('--invoice-text-muted', '#64748b');
+        element.style.setProperty('--invoice-border', '#e2e8f0');
+        element.style.setProperty('--invoice-bg-light', '#f8fafc');
+        element.style.setProperty('--primary', '#2563eb');
+        element.style.setProperty('--danger', '#ef4444');
+        element.style.color = '#1e293b';
+        element.style.backgroundColor = '#ffffff';
+        // Ensure company details and meta cards are visible
+        doc.querySelectorAll('.invoice-company-details p').forEach(p => {
+          p.style.color = '#334155';
+        });
+        doc.querySelectorAll('.meta-info-card p, .meta-info-row span').forEach(el => {
+          el.style.color = '#1e293b';
+        });
+        doc.querySelectorAll('.meta-info-card h4').forEach(h => {
+          h.style.color = '#334155';
+        });
+        doc.querySelectorAll('.item-desc-title').forEach(el => {
+          el.style.color = '#1e293b';
+        });
+        doc.querySelectorAll('.item-desc-subtitle').forEach(el => {
+          el.style.color = '#475569';
+        });
+      }
+    },
+    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak:    { mode: ['css', 'legacy'] }
+  };
+  
+  // Trigger html2pdf build
+  html2pdf().from(previewElement).set(options).save().then(() => {
+    // Restore transformation scale
+    previewElement.style.transform = savedTransform;
+    previewElement.style.transformOrigin = savedOrigin;
+  }).catch(err => {
+    console.error("PDF generation failed:", err);
+    previewElement.style.transform = savedTransform;
+    previewElement.style.transformOrigin = savedOrigin;
+  });
+}
+
 // Switch between panels (Create, Catalog, History, Clients, Settings)
 function switchTab(tabId) {
   activeTabId = tabId;
@@ -1910,35 +1980,8 @@ function printInvoice() {
   window.print();
 }
 
-// Export PDF directly using html2pdf CDN
-function exportToPDF() {
-  const previewElement = document.getElementById('quotation-preview');
-  const quoteNo = document.getElementById('quotation-no').value || "QT";
-  
-  // Temporarily reset transformation scale and add exporting class for perfect A4 page padding
-  previewElement.classList.add('is-exporting');
-  previewElement.style.transform = 'none';
-  
-  const options = {
-    margin:       [15, 15, 15, 15], // 15mm margins on all pages of the PDF
-    filename:     `Quotation-${quoteNo}.pdf`,
-    image:        { type: 'jpeg', quality: 0.98 },
-    html2canvas:  { scale: 2, useCORS: true, logging: false },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-    pagebreak:    { mode: ['css', 'legacy'] }
-  };
-  
-  // Trigger html2pdf build
-  html2pdf().from(previewElement).set(options).save().then(() => {
-    // Restore transformation scale and remove exporting class
-    previewElement.classList.remove('is-exporting');
-    previewElement.style.transform = `scale(${state.zoom})`;
-  }).catch(err => {
-    console.error("PDF generation failed:", err);
-    previewElement.classList.remove('is-exporting');
-    previewElement.style.transform = `scale(${state.zoom})`;
-  });
-}
+
+
 
 // Export PNG directly using html2canvas
 function exportToPNG() {

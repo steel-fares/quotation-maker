@@ -73,8 +73,8 @@
 /* Document Print Specific Overrides */
 .quotation-document {
   --invoice-text-primary: #1e293b;
-  --invoice-text-secondary: #475569;
-  --invoice-text-muted: #94a3b8;
+  --invoice-text-secondary: #334155;
+  --invoice-text-muted: #64748b;
   --invoice-border: #e2e8f0;
   --invoice-bg-light: #f8fafc;
 }
@@ -764,15 +764,9 @@ textarea.form-control {
 }
 
 .quotation-document.is-exporting {
-  padding: 0 !important;
   box-shadow: none !important;
 }
 
-.quotation-document.is-exporting .invoice-appendix-page {
-  margin-top: 0 !important;
-  border-top: none !important;
-  padding-top: 0 !important;
-}
 
 /* Appendix / Terms & Signatures Page */
 .invoice-appendix-page {
@@ -1488,8 +1482,14 @@ body[dir="rtl"] .toast {
   }
   
   /* Print colors reinforcement */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
   .invoice-table th {
     background-color: #1e293b !important;
+    color: #ffffff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -1507,10 +1507,38 @@ body[dir="rtl"] .toast {
     print-color-adjust: exact;
   }
   
+  .invoice-company-details {
+    color: #475569 !important;
+  }
+  
+  .invoice-company-details p {
+    color: #475569 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
   .invoice-company-details h3 {
     background: none !important;
     color: #1d4ed8 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  
+  .meta-info-card h4 {
+    color: #334155 !important;
+  }
+  
+  .meta-info-card p,
+  .meta-info-row span {
+    color: #1e293b !important;
+  }
+  
+  .item-desc-title {
+    color: #1e293b !important;
+  }
+  
+  .item-desc-subtitle {
+    color: #475569 !important;
+  }
 }
+
