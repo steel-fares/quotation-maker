@@ -83,6 +83,9 @@ const translations = {
     sett_terms_ar: "Default Terms & Conditions (Arabic)",
     btn_save_settings: "Save Application Settings",
     btn_reset_settings: "Load System Defaults",
+    btn_export_catalog: "Download services.json File",
+    btn_full_backup: "Download Dashboard Backup",
+    btn_restore_backup: "Restore Dashboard Backup",
     mob_edit: "Edit Form",
     mob_preview: "Live Preview",
     toast_saved_success: "Quotation saved successfully!",
@@ -181,6 +184,9 @@ const translations = {
     sett_terms_ar: "الشروط والأحكام الافتراضية (بالعربية)",
     btn_save_settings: "حفظ تفضيلات النظام",
     btn_reset_settings: "تحميل القيم الافتراضية",
+    btn_export_catalog: "تحميل ملف services.json المحدث",
+    btn_full_backup: "تحميل نسخة احتياطية للوحة التحكم",
+    btn_restore_backup: "استعادة نسخة احتياطية",
     mob_edit: "تعديل النموذج",
     mob_preview: "معاينة العرض",
     toast_saved_success: "تم حفظ عرض السعر بنجاح في السجل!",
@@ -233,7 +239,7 @@ const currencySymbols = {
 };
 
 // Application Default Brand Logo (Scalable high-quality inline SVG representing QUSOOR Q)
-const defaultLogoSvgBase64 = `data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%232563eb" /><stop offset="100%" stop-color="%237c3aed" /></linearGradient></defs><path d="M50 15C30.67 15 15 30.67 15 50C15 69.33 30.67 85 50 85C57.65 85 64.75 82.55 70.5 78.4L79 86.9C80.4 88.3 82.6 88.3 84 86.9C85.4 85.5 85.4 83.3 84 81.9L75.6 73.5C81.5 67.2 85 59 85 50C85 30.67 69.33 15 50 15ZM50 73C37.3 73 27 62.7 27 50C27 37.3 37.3 27 50 27C62.7 27 73 37.3 73 50C73 55.4 71.1 60.4 68 64.4L64.4 60.8C65.4 57.6 66 54 66 50C66 41.2 58.8 34 50 34C41.2 34 34 41.2 34 50C34 58.8 41.2 66 50 66C54.4 66 58.3 64.2 61.2 61.3L65.4 65.5C61.4 70.2 56 73 50 73Z" fill="url(%23g)"/><circle cx="81.5" cy="84" r="5" fill="url(%23g)"/></svg>`;
+const defaultLogoSvgBase64 = `data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyNTYzZWIiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik01MCAxNUMzMC42NyAxNSAxNSAzMC42NyAxNSA1MEMxNSA2OS4zMyAzMC42NyA4NSA1MCA4NUM1Ny42NSA4NSA2NC43NSA4Mi41NSA3MC41IDc4LjRMNzkgODYuOUM4MC40IDg4LjMgODIuNiA4OC4zIDg0IDg2LjlDODUuNCA4NS41IDg1LjQgODMuMyA4NCA4MS45TDc1LjYgNzMuNUM4MS41IDY3LjIgODUgNTkgODUgNTBDODUgMzAuNjcgNjkuMzMgMTUgNTAgMTVaTTUwIDczQzM3LjMgNzMgMjcgNjIuNyAyNyA1MEMyNyAzNy4zIDM3LjMgMjcgNTAgMjdDNjIuNyAyNyA3MyAzNy4zIDczIDUwQzczIDU1LjQgNzEuMSA2MC40IDY4IDY0LjRMNjQuNCA2MC48QzY1LjQgNTcuNiA2NiA1NCA2NiA1MEM2NiA0MS4yIDU4LjggMzQgNTAgMzRDNDEuMiAzNCAzNCA0MS4yIDM0IDUwQzM0IDU4LjggNDEuMiA2NiA1MCA2NkM1NC40IDY2IDU4LjMgNjQuMiA2MS4yIDYxLjNMNjUuNCA2NS41QzYxLjQgNzAuMiA1NiA3MyA1MCA3M1oiIGZpbGw9InVybCgjZykiLz4KICA8Y2lyY2xlIGN4PSI4MS41IiBjeT0iODQiIHI9IjUiIGZpbGw9InVybCgjZykiLz4KPC9zdmc+`;
 
 // Initialize App
 window.addEventListener('DOMContentLoaded', () => {
@@ -791,18 +797,6 @@ function renderQuotationPreview() {
       <div class="invoice-appendix-page">
         ${notes ? `<div style="margin-bottom: 20px;"><div class="notes-header">NOTES</div><div class="notes-content">${notes}</div></div>` : ""}
         ${terms ? `<div style="margin-bottom: 30px;"><div class="terms-header">TERMS & CONDITIONS</div><div class="terms-content">${terms}</div></div>` : ""}
-        
-        <div class="invoice-footer">
-          <div class="signature-area">
-            <div class="signature-box">
-              <div class="signature-line" style="margin-top: 40px;">${state.settings.ownerEn}</div>
-            </div>
-            <div class="signature-box">
-              <p>Client Acceptance</p>
-              <div class="signature-line">Signature & Date</div>
-            </div>
-          </div>
-        </div>
       </div>
     `;
     
@@ -812,10 +806,10 @@ function renderQuotationPreview() {
       <div class="invoice-header">
         <div class="invoice-company-details" style="text-align: right;">
           <h3>${state.settings.companyNameAr}</h3>
-          <p>المسؤول: ${state.settings.ownerAr}</p>
-          <p>الهاتف: ${state.settings.phone}</p>
-          <p>البريد الإلكتروني: ${state.settings.email}</p>
-          <p>إنستغرام: <a href="https://www.instagram.com/qusoor_tech" target="_blank" style="text-decoration:none; color:inherit;">@qusoor_tech</a></p>
+          <p>المسؤول:&rlm; ${state.settings.ownerAr}</p>
+          <p>الهاتف:&rlm; ${state.settings.phone}</p>
+          <p>البريد الإلكتروني:&rlm; ${state.settings.email}</p>
+          <p>إنستغرام:&rlm; <a href="https://www.instagram.com/qusoor_tech" target="_blank" style="text-decoration:none; color:inherit;">@qusoor_tech</a></p>
         </div>
         <div class="invoice-company-logo">
           <img src="${logoSrc}" alt="Logo">
@@ -827,22 +821,22 @@ function renderQuotationPreview() {
       <div class="invoice-meta-grid">
         <div class="meta-info-card">
           <h4>بيانات العميل</h4>
-          <p><strong>الاسم:</strong> ${clientName}</p>
-          ${clientCo ? `<p><strong>الشركة:</strong> ${clientCo}</p>` : ""}
-          ${clientPhone ? `<p><strong>الهاتف:</strong> ${clientPhone}</p>` : ""}
-          ${clientEmail ? `<p><strong>البريد:</strong> ${clientEmail}</p>` : ""}
+          <p><strong>الاسم:&rlm;</strong> &rlm;${clientName}</p>
+          ${clientCo ? `<p><strong>الشركة:&rlm;</strong> &rlm;${clientCo}</p>` : ""}
+          ${clientPhone ? `<p><strong>الهاتف:&rlm;</strong> &rlm;${clientPhone}</p>` : ""}
+          ${clientEmail ? `<p><strong>البريد:&rlm;</strong> &rlm;${clientEmail}</p>` : ""}
         </div>
         <div class="meta-info-card">
           <h4>تفاصيل عرض السعر</h4>
-          <div class="meta-info-row"><span>رقم العرض:</span> <span>${quoteNo}</span></div>
-          <div class="meta-info-row"><span>التاريخ:</span> <span>${quoteDate}</span></div>
-          <div class="meta-info-row"><span>الحالة:</span> <span style="color:var(--primary); font-weight:700;">مقترح مشروع</span></div>
+          <div class="meta-info-row"><span>رقم العرض:&rlm;</span> <span>&rlm;${quoteNo}</span></div>
+          <div class="meta-info-row"><span>التاريخ:&rlm;</span> <span>&rlm;${quoteDate}</span></div>
+          <div class="meta-info-row"><span>الحالة:&rlm;</span> <span style="color:var(--primary); font-weight:700;">&rlm;مقترح مشروع</span></div>
         </div>
       </div>
       <div class="meta-info-card" style="margin-bottom:24px;">
         <h4>بيانات المشروع</h4>
-        <p><strong>المشروع:</strong> ${projectName}</p>
-        ${projectDesc ? `<p style="font-size: 9.5px; color:var(--invoice-text-secondary); margin-top:4px;">${projectDesc}</p>` : ""}
+        <p><strong>المشروع:&rlm;</strong> &rlm;${projectName}</p>
+        ${projectDesc ? `<p style="font-size: 9.5px; color:var(--invoice-text-secondary); margin-top:4px;">&rlm;${projectDesc}</p>` : ""}
       </div>
     `;
     
@@ -891,18 +885,6 @@ function renderQuotationPreview() {
       <div class="invoice-appendix-page">
         ${notes ? `<div style="margin-bottom: 20px;"><div class="notes-header">ملاحظات</div><div class="notes-content">${notes}</div></div>` : ""}
         ${terms ? `<div style="margin-bottom: 30px;"><div class="terms-header">الشروط والأحكام</div><div class="terms-content">${terms}</div></div>` : ""}
-        
-        <div class="invoice-footer">
-          <div class="signature-area">
-            <div class="signature-box">
-              <div class="signature-line" style="margin-top: 40px;">${state.settings.ownerAr}</div>
-            </div>
-            <div class="signature-box">
-              <p>موافقة واعتماد العميل</p>
-              <div class="signature-line">التوقيع والتاريخ</div>
-            </div>
-          </div>
-        </div>
       </div>
     `;
     
@@ -912,9 +894,9 @@ function renderQuotationPreview() {
       <div class="invoice-header">
         <div class="invoice-company-details" style="text-align: right; width: 45%;">
           <h3>${state.settings.companyNameAr}</h3>
-          <p>الهاتف: ${state.settings.phone}</p>
-          <p>البريد: ${state.settings.email}</p>
-          <p>إنستغرام: <a href="https://www.instagram.com/qusoor_tech" target="_blank" style="text-decoration:none; color:inherit;">@qusoor_tech</a></p>
+          <p>الهاتف:&rlm; ${state.settings.phone}</p>
+          <p>البريد:&rlm; ${state.settings.email}</p>
+          <p>إنستغرام:&rlm; <a href="https://www.instagram.com/qusoor_tech" target="_blank" style="text-decoration:none; color:inherit;">@qusoor_tech</a></p>
         </div>
         <div class="invoice-company-logo" style="width: 10%; display:flex; justify-content:center;">
           <img src="${logoSrc}" alt="Logo" style="max-height: 50px;">
@@ -932,22 +914,22 @@ function renderQuotationPreview() {
       <div class="invoice-meta-grid">
         <div class="meta-info-card">
           <h4>CLIENT DETAILS / بيانات العميل</h4>
-          <p><strong>Name / الاسم:</strong> ${clientName}</p>
-          ${clientCo ? `<p><strong>Company / الشركة:</strong> ${clientCo}</p>` : ""}
-          ${clientPhone ? `<p><strong>Phone / الهاتف:</strong> ${clientPhone}</p>` : ""}
-          ${clientEmail ? `<p><strong>Email / البريد:</strong> ${clientEmail}</p>` : ""}
+          <p><strong>Name / الاسم:&rlm;</strong> &rlm;${clientName}</p>
+          ${clientCo ? `<p><strong>Company / الشركة:&rlm;</strong> &rlm;${clientCo}</p>` : ""}
+          ${clientPhone ? `<p><strong>Phone / الهاتف:&rlm;</strong> &rlm;${clientPhone}</p>` : ""}
+          ${clientEmail ? `<p><strong>Email / البريد:&rlm;</strong> &rlm;${clientEmail}</p>` : ""}
         </div>
         <div class="meta-info-card">
           <h4>DETAILS / تفاصيل العرض</h4>
-          <div class="meta-info-row"><span>Quote No / الرقم:</span> <span>${quoteNo}</span></div>
-          <div class="meta-info-row"><span>Date / التاريخ:</span> <span>${quoteDate}</span></div>
-          <div class="meta-info-row"><span>Status / الحالة:</span> <span style="color:var(--primary); font-weight:700;">PROPOSAL / مقترح</span></div>
+          <div class="meta-info-row"><span>Quote No / الرقم:&rlm;</span> <span>&rlm;${quoteNo}</span></div>
+          <div class="meta-info-row"><span>Date / التاريخ:&rlm;</span> <span>&rlm;${quoteDate}</span></div>
+          <div class="meta-info-row"><span>Status / الحالة:&rlm;</span> <span style="color:var(--primary); font-weight:700;">PROPOSAL / مقترح</span></div>
         </div>
       </div>
       <div class="meta-info-card" style="margin-bottom:24px;">
         <h4>PROJECT / المشروع</h4>
-        <p><strong>Project Name / المشروع:</strong> ${projectName}</p>
-        ${projectDesc ? `<p style="font-size: 9.5px; color:var(--invoice-text-secondary); margin-top:4px;">${projectDesc}</p>` : ""}
+        <p><strong>Project Name / المشروع:&rlm;</strong> &rlm;${projectName}</p>
+        ${projectDesc ? `<p style="font-size: 9.5px; color:var(--invoice-text-secondary); margin-top:4px;">&rlm;${projectDesc}</p>` : ""}
       </div>
     `;
     
@@ -996,18 +978,6 @@ function renderQuotationPreview() {
       <div class="invoice-appendix-page">
         ${notes ? `<div style="margin-bottom: 20px;"><div class="notes-header">NOTES / ملاحظات</div><div class="notes-content">${notes}</div></div>` : ""}
         ${terms ? `<div style="margin-bottom: 30px;"><div class="terms-header">TERMS & CONDITIONS / الشروط والأحكام</div><div class="terms-content">${terms}</div></div>` : ""}
-        
-        <div class="invoice-footer">
-          <div class="signature-area">
-            <div class="signature-box">
-              <div class="signature-line" style="margin-top: 40px;">${state.settings.ownerEn} / ${state.settings.ownerAr}</div>
-            </div>
-            <div class="signature-box">
-              <p>Client Accept / اعتماد العميل</p>
-              <div class="signature-line">Sign & Date / التوقيع والتاريخ</div>
-            </div>
-          </div>
-        </div>
       </div>
     `;
   }
@@ -1945,23 +1915,27 @@ function exportToPDF() {
   const previewElement = document.getElementById('quotation-preview');
   const quoteNo = document.getElementById('quotation-no').value || "QT";
   
-  // Temporarily reset transformation scale so html2pdf captures perfect standard size
+  // Temporarily reset transformation scale and add exporting class for perfect A4 page padding
+  previewElement.classList.add('is-exporting');
   previewElement.style.transform = 'none';
   
   const options = {
-    margin:       [0, 0, 0, 0],
+    margin:       [15, 15, 15, 15], // 15mm margins on all pages of the PDF
     filename:     `Quotation-${quoteNo}.pdf`,
     image:        { type: 'jpeg', quality: 0.98 },
     html2canvas:  { scale: 2, useCORS: true, logging: false },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak:    { mode: ['css', 'legacy'] }
   };
   
   // Trigger html2pdf build
   html2pdf().from(previewElement).set(options).save().then(() => {
-    // Restore transformation scale
+    // Restore transformation scale and remove exporting class
+    previewElement.classList.remove('is-exporting');
     previewElement.style.transform = `scale(${state.zoom})`;
   }).catch(err => {
     console.error("PDF generation failed:", err);
+    previewElement.classList.remove('is-exporting');
     previewElement.style.transform = `scale(${state.zoom})`;
   });
 }
@@ -2116,4 +2090,80 @@ function shareOnWhatsApp() {
   
   const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedMsg}`;
   window.open(whatsappUrl, '_blank');
+}
+
+// Export customized services catalog as a static services.json file
+function exportCatalogAsJSONFile() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.services, null, 2));
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.setAttribute("href",     dataStr);
+  downloadAnchor.setAttribute("download", `services.json`);
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+}
+
+// Export all dashboard data (catalog, settings, history, client DB) as a single JSON file
+function exportFullBackup() {
+  const backupData = {
+    settings: state.settings,
+    services: state.services,
+    history: state.history,
+    clients: state.clients,
+    customTemplates: state.customTemplates
+  };
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.setAttribute("href",     dataStr);
+  downloadAnchor.setAttribute("download", `QusoorQuotation_FullBackup.json`);
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+}
+
+// Restore all dashboard data from a downloaded JSON backup
+function importFullBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const backup = JSON.parse(e.target.result);
+      
+      if (backup.settings) {
+        state.settings = backup.settings;
+        localStorage.setItem('qusoor_settings', JSON.stringify(state.settings));
+      }
+      if (backup.services) {
+        state.services = backup.services;
+        localStorage.setItem('qusoor_services', JSON.stringify(state.services));
+      }
+      if (backup.history) {
+        state.history = backup.history;
+        localStorage.setItem('qusoor_history', JSON.stringify(state.history));
+      }
+      if (backup.clients) {
+        state.clients = backup.clients;
+        localStorage.setItem('qusoor_clients', JSON.stringify(state.clients));
+      }
+      if (backup.customTemplates) {
+        state.customTemplates = backup.customTemplates;
+        localStorage.setItem('qusoor_custom_templates', JSON.stringify(state.customTemplates));
+      }
+      
+      // Reload the application UI state
+      initCatalogUI();
+      loadHistoryFromStorage();
+      populateSettingsInputs();
+      calculateQuotation();
+      
+      showToast(state.lang === 'ar' ? 'تم استعادة النسخة الاحتياطية بنجاح!' : 'Dashboard backup restored successfully!', 'success');
+      event.target.value = "";
+    } catch(err) {
+      showToast(state.lang === 'ar' ? 'فشل في قراءة ملف النسخة الاحتياطية. يرجى التأكد من اختيار ملف صحيح.' : 'Failed to read backup file. Please select a valid backup JSON.', 'danger');
+      event.target.value = "";
+    }
+  };
+  reader.readAsText(file);
 }

@@ -149,16 +149,18 @@ input, select, textarea, button {
 
 .logo-title {
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   letter-spacing: 0.5px;
-  background: linear-gradient(135deg, #3b82f6 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .logo-subtitle {
-  font-size: 0.7rem;
-  opacity: 0.6;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  opacity: 0.9;
 }
 
 .sidebar-menu {
@@ -595,10 +597,14 @@ textarea.form-control {
 /* Bilingual / RTL inside A4 document */
 .quotation-document[dir="rtl"] {
   font-family: var(--font-ar);
+  direction: rtl;
+  text-align: right;
 }
 
 .quotation-document[dir="ltr"] {
   font-family: var(--font-en);
+  direction: ltr;
+  text-align: left;
 }
 
 .invoice-header {
@@ -622,17 +628,27 @@ textarea.form-control {
   color: var(--invoice-text-secondary);
 }
 
+.invoice-company-details p {
+  margin: 3px 0;
+  line-height: 1.4;
+}
+
+.meta-info-card p {
+  margin: 4px 0;
+  line-height: 1.4;
+}
+
 .quotation-document[dir="rtl"] .invoice-company-details {
-  text-align: left;
+  text-align: right;
 }
 
 .invoice-company-details h3 {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 800;
   margin-bottom: 4px;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #1e40af;
+  background: none;
+  -webkit-text-fill-color: initial;
 }
 
 /* Invoice Meta Info Grid */
@@ -738,6 +754,26 @@ textarea.form-control {
   justify-content: flex-start;
 }
 
+/* Page Break and Export Layout Tweaks */
+.invoice-table tr,
+.meta-info-card,
+.invoice-totals-section,
+.invoice-appendix-page > div {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.quotation-document.is-exporting {
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.quotation-document.is-exporting .invoice-appendix-page {
+  margin-top: 0 !important;
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
 /* Appendix / Terms & Signatures Page */
 .invoice-appendix-page {
   page-break-before: always;
@@ -760,15 +796,15 @@ textarea.form-control {
 
 .terms-header, .notes-header {
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--invoice-text-primary);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .terms-content, .notes-content {
-  font-size: 9px;
+  font-size: 10.5px;
   color: var(--invoice-text-secondary);
-  line-height: 1.4;
+  line-height: 1.5;
   white-space: pre-line;
 }
 

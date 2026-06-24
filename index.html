@@ -519,11 +519,21 @@
               </div>
             </div>
             
-            <div class="btn-group" style="margin-top: 24px;">
+            <div class="btn-group" style="margin-top: 24px; flex-wrap: wrap; gap: 8px;">
               <button class="btn btn-primary" onclick="saveSystemSettings()">
                 <i class="fa-solid fa-save"></i> <span data-i18n="btn_save_settings">Save System Settings</span>
               </button>
-              <button class="btn btn-secondary" onclick="resetSystemSettings()">
+              <button class="btn btn-secondary" onclick="exportCatalogAsJSONFile()">
+                <i class="fa-solid fa-file-export"></i> <span data-i18n="btn_export_catalog">Download services.json File</span>
+              </button>
+              <button class="btn btn-secondary" onclick="exportFullBackup()">
+                <i class="fa-solid fa-download"></i> <span data-i18n="btn_full_backup">Download Full Dashboard Backup</span>
+              </button>
+              <label class="btn btn-secondary" style="margin: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                <input type="file" id="import-backup-file" style="display:none;" onchange="importFullBackup(event)">
+                <i class="fa-solid fa-upload"></i> <span data-i18n="btn_restore_backup">Restore Dashboard Backup</span>
+              </label>
+              <button class="btn btn-danger" onclick="resetSystemSettings()">
                 <i class="fa-solid fa-rotate-left"></i> <span data-i18n="btn_reset_settings">Reset to System Defaults</span>
               </button>
             </div>
